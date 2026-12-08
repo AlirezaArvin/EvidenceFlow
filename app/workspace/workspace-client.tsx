@@ -54,6 +54,7 @@ import DemoQuotaNotice, { notifyDemoUsageChanged } from '@/components/demo-quota
 import CompletionFeedback from '@/components/completion-feedback';
 import ErrorFeedback from '@/components/error-feedback';
 import RunEstimate from '@/components/run-estimate';
+import ScreeningRisExport from '@/components/screening-ris-export';
 import WorkspaceStepHelp, { StepHelpButton } from '@/components/workspace-step-help';
 import type { RunBenchmark, RunBenchmarks } from '@/lib/run-estimates';
 import ExtractionStep from './extraction-step';
@@ -3329,6 +3330,7 @@ function ScreeningSetup({
                 </p>
               </div>
             </div>
+            <div className="flex shrink-0 flex-col items-stretch gap-2 sm:items-end">
             {activeId && summary.aiAssessed > 0 ? (
               <a
                 href={`/api/reviews/${activeId}/screening/export`}
@@ -3341,6 +3343,8 @@ function ScreeningSetup({
                 <Download className="size-4" /> Export available after screening
               </span>
             )}
+            <ScreeningRisExport reviewId={activeId} stage="title_abstract" />
+            </div>
           </div>
         </div>
         <CategorizedResults
@@ -4410,6 +4414,16 @@ function FullTextStep({
         )}
 
         <div id="fulltext-decisions" className="scroll-mt-24" />
+        <div className="mt-5 flex flex-col justify-between gap-3 rounded-2xl border bg-card/80 p-4 sm:flex-row sm:items-center">
+          <div>
+            <p className="font-semibold">Export full-text results</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Download a filtered RIS library with each article&apos;s
+              full-text decision and reasoning in the notes.
+            </p>
+          </div>
+          <ScreeningRisExport reviewId={reviewId} stage="full_text" />
+        </div>
         {screeningItems.length === 0 ? (
           <div className="mt-5 rounded-2xl border border-dashed p-6 text-center text-sm text-muted-foreground">
             Add or retrieve at least one included article full text to begin

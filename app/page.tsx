@@ -548,7 +548,7 @@ function FinalCta() {
           >
             Start free demo <ArrowRight className="size-4" />
           </a>
-          <p className="mt-4 text-sm text-white/60">Verify your email to begin your demo</p>
+          <p className="mt-4 text-sm text-white/60">Create a free account to begin your demo</p>
         </div>
       </div>
     </section>
