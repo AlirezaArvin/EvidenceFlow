@@ -89,8 +89,9 @@ const tiabQuery = `SELECT * FROM (
 ) WHERE ?4 = 'all' OR category = ?4
 ORDER BY createdAt ASC, id ASC LIMIT ?5 OFFSET ?6`;
 
-// The full-text stage holds every article included at title/abstract, plus
-// any article that already has an uploaded PDF.
+// The full-text stage holds every article currently included at
+// title/abstract. A PDF uploaded before the article was excluded there does
+// not keep it in the stage.
 // ?1 TiAb prompt, ?2 full-text prompt, ?3 full-text adjudicator prompt,
 // ?4 review id, ?5 filter, ?6 limit, ?7 offset
 const fullTextQuery = `SELECT * FROM (
@@ -113,7 +114,7 @@ const fullTextQuery = `SELECT * FROM (
   LEFT JOIN full_text_assessments fza ON fza.review_id = r.review_id AND fza.reference_id = r.id AND fza.provider = 'zeous' AND fza.prompt_version = ?2 AND fza.status = 'complete'
   LEFT JOIN full_text_assessments fja ON fja.review_id = r.review_id AND fja.reference_id = r.id AND fja.provider = 'adjudicator' AND fja.prompt_version = ?3 AND fja.status = 'complete'
   WHERE r.review_id = ?4 AND ${notDuplicate}
-) WHERE (tiabCategory = 'include' OR fullTextFile IS NOT NULL)
+) WHERE tiabCategory = 'include'
   AND (?5 = 'all' OR category = ?5)
 ORDER BY createdAt ASC, id ASC LIMIT ?6 OFFSET ?7`;
 
@@ -262,7 +263,7 @@ function screeningNotes(row: Row, stage: Stage): RisExtra[] {
   for (const [name, decision, reason] of [
     ['Miss Marple', row.marpleDecision, row.marpleReason],
     ['Poirot', row.poirotDecision, row.poirotReason],
-    ['Zeous', row.zeousDecision, row.zeousReason],
+    ['Murdoch', row.zeousDecision, row.zeousReason],
     ['Sherlock Holmes (conflict review)', row.sherlockDecision, row.sherlockReason],
   ] as const) {
     if (!decision) continue;

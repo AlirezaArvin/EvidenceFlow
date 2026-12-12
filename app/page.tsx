@@ -147,7 +147,7 @@ const STAGES = ['Protocol', 'Import', 'Screening', 'Full text', 'Extraction'];
 const VOTES = [
   { name: 'Miss Marple', decision: 'Included' },
   { name: 'Poirot', decision: 'Excluded' },
-  { name: 'Zeous', decision: 'Unclear' },
+  { name: 'Murdoch', decision: 'Unclear' },
 ];
 
 function HeroMockup() {

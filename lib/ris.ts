@@ -26,7 +26,7 @@ export type RisExtra = [tag: string, value: string | null | undefined];
  * to `u` (uploads). Abstracts fall back to a confirmed duplicate's copy.
  */
 export const RIS_REFERENCE_COLUMNS = `r.id, r.title, r.abstract, r.authors, r.year, r.journal, r.doi, r.pmid,
-  r.raw_source AS rawSource, u.source_database AS sourceDatabase, u.file_name AS fileName,
+  r.raw_source AS rawSource, NULLIF(NULLIF(COALESCE(r.source_database, u.source_database), 'Unknown'), 'Mixed') AS sourceDatabase, u.file_name AS fileName,
   (SELECT dr.abstract
     FROM duplicate_pairs d
     JOIN "references" dr ON dr.id = d.right_reference_id
